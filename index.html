@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bomi County Local Government – Republic of Liberia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* ============================================================
+     DESIGN TOKENS
+     Palette: Deep forest green + gold + ivory + charcoal
+  ============================================================ */
+  :root {
+    --green-deep: #1B4332;
+    --green-mid:  #2D6A4F;
+    --green-light:#40916C;
+    --gold:       #C9A84C;
+    --gold-light: #E8C76D;
+    --ivory:      #F8F5EE;
+    --white:      #FFFFFF;
+    --charcoal:   #1C1C1E;
+    --gray-700:   #374151;
+    --gray-400:   #9CA3AF;
+    --gray-100:   #F3F4F6;
+    --red:        #C0392B;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', sans-serif;
+    --font-utility: 'Barlow Condensed', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--charcoal);
+    background: var(--white);
+    line-height: 1.65;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============================================================
+     TOP STRIP
+  ============================================================ */
+  .top-strip {
+    background: var(--green-deep);
+    color: rgba(255,255,255,0.75);
+    font-family: var(--font-utility);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    padding: 7px 0;
+  }
+  .top-strip .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .top-strip span { display: flex; align-items: center; gap: 6px; }
+  .top-strip .socials a {
+    color: rgba(255,255,255,0.65);
+    margin-left: 14px;
+    font-size: 14px;
+    transition: color .2s;
+  }
+  .top-strip .socials a:hover { color: var(--gold); }
+
+  /* ============================================================
+     NAVBAR
+  ============================================================ */
+  .navbar {
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 20px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .nav-seal {
+    width: 54px;
+    height: 54px;
+    background: var(--green-deep);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 3px solid var(--gold);
+  }
+  .nav-seal svg { width: 32px; height: 32px; fill: var(--gold); }
+  .nav-brand-text h1 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    color: var(--green-deep);
+    line-height: 1.15;
+  }
+  .nav-brand-text p {
+    font-family: var(--font-utility);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-top: 1px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-family: var(--font-utility);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gray-700);
+    padding: 7px 11px;
+    border-radius: 4px;
+    transition: background .2s, color .2s;
+  }
+  .nav-links a:hover { background: var(--green-deep); color: var(--white); }
+  .nav-links a.active { background: var(--green-deep); color: var(--gold); }
+  .btn-nav-complaint {
+    background: var(--gold);
+    color: var(--green-deep) !important;
+    font-weight: 700 !important;
+    padding: 8px 16px !important;
+    border-radius: 4px !important;
+  }
+  .btn-nav-complaint:hover { background: var(--gold-light) !important; }
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--green-deep);
+    border-radius: 2px;
+    transition: .3s;
+  }
+
+  /* ============================================================
+     HERO
+  ============================================================ */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--green-deep);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(27,67,50,0.97) 0%, rgba(27,67,50,0.78) 60%, rgba(45,106,79,0.5) 100%),
+      url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1600&auto=format') center/cover no-repeat;
+  }
+  /* Decorative diagonal stripe */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 38%;
+    background: rgba(201,168,76,0.08);
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero .container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 60px;
+    align-items: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-utility);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 36px;
+    height: 2px;
+    background: var(--gold);
+  }
+  .hero h2 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 62px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 22px;
+  }
+  .hero h2 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero-desc {
+    color: rgba(255,255,255,0.78);
+    font-size: 16px;
+    max-width: 520px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--green-deep);
+    font-family: var(--font-utility);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 4px;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-utility);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 4px;
+    border: 2px solid rgba(255,255,255,0.45);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  /* Stats card */
+  .hero-stats {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .stat-item {}
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 38px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+  }
+  .stat-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-family: var(--font-utility);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ============================================================
+     EMERGENCY STRIP
+  ============================================================ */
+  .emergency-strip {
+    background: var(--red);
+    padding: 14px 0;
+  }
+  .emergency-strip .container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .emergency-badge {
+    background: rgba(0,0,0,0.25);
+    color: var(--white);
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .emergency-contacts {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .emergency-contacts a {
+    color: var(--white);
+    font-family: var(--font-utility);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: opacity .2s;
+  }
+  .emergency-contacts a:hover { opacity: .8; }
+
+  /* ============================================================
+     SECTION COMMONS
+  ============================================================ */
+  section { padding: 88px 0; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-eyebrow {
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.5vw, 38px);
+    color: var(--green-deep);
+    line-height: 1.15;
+  }
+  .section-title span { color: var(--gold); }
+  .section-divider {
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    margin: 16px auto 0;
+    border-radius: 2px;
+  }
+  .section-alt { background: var(--ivory); }
+
+  /* ============================================================
+     SERVICES
+  ============================================================ */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 28px 22px;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: box-shadow .25s, transform .25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--green-light);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform .3s;
+  }
+  .service-card:hover { box-shadow: 0 8px 32px rgba(27,67,50,0.12); transform: translateY(-3px); }
+  .service-card:hover::before { transform: scaleY(1); }
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(27,67,50,0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+    color: var(--green-deep);
+  }
+  .service-card h3 {
+    font-family: var(--font-utility);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+  }
+  .service-card p {
+    font-size: 13.5px;
+    color: var(--gray-700);
+    line-height: 1.55;
+  }
+
+  /* ============================================================
+     NEWS
+  ============================================================ */
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .news-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: box-shadow .25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .news-card:hover { box-shadow: 0 10px 36px rgba(0,0,0,0.10); }
+  .news-card-img {
+    height: 190px;
+    background: var(--green-mid);
+    position: relative;
+    overflow: hidden;
+  }
+  .news-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+  }
+  .news-card:hover .news-card-img img { transform: scale(1.04); }
+  .news-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--gold);
+    color: var(--green-deep);
+    font-family: var(--font-utility);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+  }
+  .news-card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .news-date {
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .news-card h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--charcoal);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .news-card p {
+    font-size: 13.5px;
+    color: var(--gray-700);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .news-link {
+    margin-top: 16px;
+    font-family: var(--font-utility);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap .2s;
+  }
+  .news-link:hover { gap: 10px; }
+
+  /* ============================================================
+     PROJECTS
+  ============================================================ */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: box-shadow .25s;
+  }
+  .project-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.10); }
+  .project-header {
+    background: var(--green-deep);
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .project-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .project-header h3 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .project-status {
+    font-family: var(--font-utility);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .status-ongoing { background: rgba(201,168,76,0.2); color: var(--gold-light); }
+  .status-completed { background: rgba(64,145,108,0.25); color: #A8D5BC; }
+  .status-planning { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); }
+  .project-body { padding: 22px 24px; }
+  .project-body p { font-size: 13.5px; color: var(--gray-700); margin-bottom: 18px; line-height: 1.6; }
+  .project-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .meta-item {}
+  .meta-label {
+    font-family: var(--font-utility);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .meta-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .progress-wrap { margin-top: 4px; }
+  .progress-bar-bg {
+    height: 6px;
+    background: var(--gray-100);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-light));
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  /* ============================================================
+     LEADERSHIP
+  ============================================================ */
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 22px;
+  }
+  .leader-card {
+    text-align: center;
+    transition: transform .25s;
+  }
+  .leader-card:hover { transform: translateY(-4px); }
+  .leader-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    border: 4px solid var(--gold);
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: var(--white);
+  }
+  .leader-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .leader-card h3 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--green-deep);
+    margin-bottom: 5px;
+  }
+  .leader-card .position {
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ============================================================
+     DEPARTMENTS
+  ============================================================ */
+  .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .dept-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 20px 18px;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: box-shadow .2s;
+  }
+  .dept-card:hover { box-shadow: 0 6px 22px rgba(0,0,0,0.08); }
+  .dept-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--green-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .dept-info h3 {
+    font-family: var(--font-utility);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    margin-bottom: 4px;
+  }
+  .dept-info p { font-size: 12.5px; color: var(--gray-700); }
+
+  /* ============================================================
+     EVENTS
+  ============================================================ */
+  .events-list { display: flex; flex-direction: column; gap: 18px; }
+  .event-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 22px 24px;
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: box-shadow .2s;
+  }
+  .event-item:hover { box-shadow: 0 6px 22px rgba(0,0,0,0.09); }
+  .event-date-block {
+    text-align: center;
+    background: var(--green-deep);
+    border-radius: 8px;
+    padding: 10px 16px;
+    min-width: 64px;
+    flex-shrink: 0;
+  }
+  .event-day {
+    font-family: var(--font-display);
+    font-size: 30px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .event-month {
+    font-family: var(--font-utility);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 3px;
+  }
+  .event-info h3 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .event-info .meta {
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .event-info .meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ============================================================
+     GALLERY
+  ============================================================ */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+  .gallery-item {
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--green-mid);
+    position: relative;
+  }
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(27,67,50,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity .3s;
+    font-size: 28px;
+    color: var(--white);
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  /* ============================================================
+     TOURISM
+  ============================================================ */
+  .tourism-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .tourism-card {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: var(--green-mid);
+    cursor: pointer;
+  }
+  .tourism-img {
+    height: 240px;
+    background: var(--green-deep);
+    overflow: hidden;
+  }
+  .tourism-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+  }
+  .tourism-card:hover .tourism-img img { transform: scale(1.06); }
+  .tourism-body {
+    padding: 22px;
+    background: var(--white);
+  }
+  .tourism-body h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+  }
+  .tourism-body p {
+    font-size: 13.5px;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+
+  /* ============================================================
+     COMPLAINT FORM
+  ============================================================ */
+  .complaint-section { background: var(--green-deep); }
+  .complaint-section .section-eyebrow { color: var(--gold-light); }
+  .complaint-section .section-title { color: var(--white); }
+  .complaint-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .complaint-info { color: rgba(255,255,255,0.78); }
+  .complaint-info h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .complaint-info p { font-size: 14.5px; line-height: 1.75; margin-bottom: 24px; }
+  .complaint-types { display: flex; flex-direction: column; gap: 12px; }
+  .complaint-type {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+  }
+  .complaint-type i { color: var(--gold); font-size: 16px; }
+  .form-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 36px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: span 2; }
+  .form-group label {
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-700);
+    font-weight: 600;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--charcoal);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    background: var(--white);
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(64,145,108,0.15);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .btn-submit {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    background: var(--green-deep);
+    color: var(--white);
+    font-family: var(--font-utility);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-submit:hover { background: var(--green-mid); }
+
+  /* ============================================================
+     DOWNLOADS
+  ============================================================ */
+  .downloads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .download-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px 20px;
+    border: 1px solid rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .download-item:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.09); border-color: var(--green-light); }
+  .download-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-pdf { background: rgba(192,57,43,0.1); color: var(--red); }
+  .icon-doc { background: rgba(41,128,185,0.1); color: #2980B9; }
+  .icon-xls { background: rgba(39,174,96,0.1); color: #27AE60; }
+  .download-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 3px;
+  }
+  .download-info span {
+    font-family: var(--font-utility);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .download-arrow {
+    margin-left: auto;
+    color: var(--green-light);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     ABOUT / HISTORY
+  ============================================================ */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .about-image {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .about-image img { width: 100%; height: 420px; object-fit: cover; }
+  .about-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 140px;
+    height: 140px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--green-deep);
+    font-family: var(--font-display);
+    border: 5px solid var(--white);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .about-badge .year { font-size: 28px; font-weight: 900; }
+  .about-badge .text { font-family: var(--font-utility); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .about-content {}
+  .about-content h3 {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 32px);
+    color: var(--green-deep);
+    margin-bottom: 18px;
+    line-height: 1.2;
+  }
+  .about-content p { font-size: 15px; color: var(--gray-700); line-height: 1.8; margin-bottom: 16px; }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+  .about-stat-num {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--green-deep);
+  }
+  .about-stat-lbl {
+    font-family: var(--font-utility);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+
+  /* ============================================================
+     CONTACT
+  ============================================================ */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .contact-info { }
+  .contact-detail {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+    align-items: flex-start;
+  }
+  .contact-detail-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(27,67,50,0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--green-deep);
+    flex-shrink: 0;
+  }
+  .contact-detail-text h4 {
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+  }
+  .contact-detail-text p { font-size: 14.5px; color: var(--charcoal); }
+  .contact-map {
+    background: var(--gray-100);
+    border-radius: 12px;
+    height: 320px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-400);
+    font-size: 14px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .contact-form .form-grid { margin-bottom: 16px; }
+
+  /* ============================================================
+     FOOTER
+  ============================================================ */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.6);
+    padding: 64px 0 0;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .footer-seal {
+    width: 44px;
+    height: 44px;
+    background: var(--green-deep);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--gold);
+  }
+  .footer-seal svg { width: 26px; height: 26px; fill: var(--gold); }
+  .footer-brand-text h4 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--white);
+  }
+  .footer-brand-text p {
+    font-family: var(--font-utility);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .footer-brand > p { font-size: 13.5px; line-height: 1.7; margin-bottom: 20px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .footer-social-link {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.55);
+    font-size: 15px;
+    transition: background .2s, color .2s;
+  }
+  .footer-social-link:hover { background: var(--gold); color: var(--green-deep); }
+  .footer-col h4 {
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-col h4::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.55);
+    transition: color .2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .footer-col ul a::before {
+    content: '›';
+    color: var(--gold);
+    font-size: 16px;
+    line-height: 1;
+  }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .footer-bottom a { color: var(--gold); }
+
+  /* ============================================================
+     PUBLIC NOTICES TICKER
+  ============================================================ */
+  .notices-ticker {
+    background: var(--ivory);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    padding: 10px 0;
+    overflow: hidden;
+  }
+  .notices-ticker .container { display: flex; align-items: center; gap: 16px; }
+  .ticker-label {
+    background: var(--green-deep);
+    color: var(--gold);
+    font-family: var(--font-utility);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ticker-content {
+    overflow: hidden;
+    flex: 1;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 48px;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-inner span {
+    font-size: 13px;
+    color: var(--gray-700);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .ticker-inner span i { color: var(--gold); }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+  @media (max-width: 1024px) {
+    .news-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-item:first-child { grid-column: span 3; grid-row: span 1; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero .container { grid-template-columns: 1fr; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .stat-divider { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .complaint-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 60px 0; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 20px; gap: 8px; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .news-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .about-image { display: none; }
+    .leadership-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="top-strip">
+  <div class="container">
+    <div style="display:flex;gap:20px;flex-wrap:wrap;">
+      <span><i class="fas fa-map-marker-alt"></i> Tubmanburg, Bomi County, Liberia</span>
+      <span><i class="fas fa-clock"></i> Mon–Fri: 8:00 AM – 5:00 PM</span>
+    </div>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a class="nav-brand" href="#">
+      <div class="nav-seal">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#C9A84C" stroke-width="2"/>
+          <path d="M24 8 L28 18 L38 18 L30 25 L33 36 L24 29 L15 36 L18 25 L10 18 L20 18 Z"/>
+        </svg>
+      </div>
+      <div class="nav-brand-text">
+        <h1>Bomi County Government</h1>
+        <p>Republic of Liberia</p>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#tourism">Tourism</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#complaint" class="btn-nav-complaint">File Complaint</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- NOTICES TICKER -->
+<div class="notices-ticker">
+  <div class="container">
+    <span class="ticker-label">Notices</span>
+    <div class="ticker-content">
+      <div class="ticker-inner">
+        <span><i class="fas fa-bullhorn"></i> County Budget Report 2024 now available for download</span>
+        <span><i class="fas fa-briefcase"></i> Job Vacancy: ICT Officer – Apply by July 15, 2025</span>
+        <span><i class="fas fa-hard-hat"></i> Bomi-Monrovia Highway expansion project commences August 2025</span>
+        <span><i class="fas fa-calendar"></i> Town Hall Meeting scheduled for August 5, 2025 in Tubmanburg</span>
+        <span><i class="fas fa-file-alt"></i> 2025 Development Plan now open for public review</span>
+        <!-- Duplicate for seamless loop -->
+        <span><i class="fas fa-bullhorn"></i> County Budget Report 2024 now available for download</span>
+        <span><i class="fas fa-briefcase"></i> Job Vacancy: ICT Officer – Apply by July 15, 2025</span>
+        <span><i class="fas fa-hard-hat"></i> Bomi-Monrovia Highway expansion project commences August 2025</span>
+        <span><i class="fas fa-calendar"></i> Town Hall Meeting scheduled for August 5, 2025 in Tubmanburg</span>
+        <span><i class="fas fa-file-alt"></i> 2025 Development Plan now open for public review</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div>
+      <div class="hero-eyebrow">Republic of Liberia — Bomi County</div>
+      <h2>Serving the People<br>of <em>Bomi County</em></h2>
+      <p class="hero-desc">A transparent, accountable, and citizen-centered local government committed to the development and well-being of every resident in Bomi County since 1984.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary"><i class="fas fa-th-large"></i> Explore Services</a>
+        <a href="#projects" class="btn-outline"><i class="fas fa-hard-hat"></i> View Projects</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">133K+</div>
+        <div class="stat-label">County Population</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Administrative Districts</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number">1984</div>
+        <div class="stat-label">County Established</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number">11+</div>
+        <div class="stat-label">Active Departments</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <i class="fas fa-chevron-down"></i>
+    <span>Scroll Down</span>
+  </div>
+</section>
+
+<!-- EMERGENCY -->
+<div class="emergency-strip">
+  <div class="container">
+    <div class="emergency-badge"><i class="fas fa-exclamation-triangle"></i> Emergency</div>
+    <div class="emergency-contacts">
+      <a href="tel:+231777000001"><i class="fas fa-phone"></i> County Police: +231 777 000 001</a>
+      <a href="tel:+231777000002"><i class="fas fa-ambulance"></i> Health Emergency: +231 777 000 002</a>
+      <a href="tel:+231777000003"><i class="fas fa-fire"></i> Fire Service: +231 777 000 003</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section-alt">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1589758438368-0ad531db3366?w=700&auto=format" alt="Bomi County" loading="lazy">
+        <div class="about-badge">
+          <span class="year">1984</span>
+          <span class="text">County<br>Est.</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="section-eyebrow">About Bomi County</span>
+        <h3>Northwestern Liberia's Vibrant Heart</h3>
+        <p>Bomi County is located in northwestern Liberia, with its capital at Tubmanburg. Established in 1984, the county is rich in natural resources, cultural heritage, and warm, hardworking communities.</p>
+        <p>Our administration is committed to transparent governance, equitable development, and ensuring every citizen has access to quality services — from health and education to infrastructure and agriculture.</p>
+        <p><strong>Vision:</strong> A prosperous, peaceful, and well-governed Bomi County where citizens thrive.</p>
+        <p><strong>Mission:</strong> To deliver transparent, inclusive, and responsive governance that improves livelihoods and promotes sustainable development.</p>
+        <div class="about-stats">
+          <div>
+            <div class="about-stat-num">133K+</div>
+            <div class="about-stat-lbl">Population</div>
+          </div>
+          <div>
+            <div class="about-stat-num">3</div>
+            <div class="about-stat-lbl">Districts</div>
+          </div>
+          <div>
+            <div class="about-stat-num">40+</div>
+            <div class="about-stat-lbl">Communities</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">What We Offer</span>
+      <h2 class="section-title">Government <span>Services</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-baby"></i></div>
+        <h3>Birth Registration</h3>
+        <p>Register births and obtain official certificates for newborns and adults.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-store"></i></div>
+        <h3>Business Registration</h3>
+        <p>Register and license your business to operate legally in Bomi County.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-building"></i></div>
+        <h3>Building Permits</h3>
+        <p>Obtain construction and renovation permits for residential and commercial properties.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-map"></i></div>
+        <h3>Land Information</h3>
+        <p>Access land records, ownership information, and land dispute resolution services.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+        <h3>Tax Information</h3>
+        <p>Learn about county tax obligations, rates, and payment procedures.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-tractor"></i></div>
+        <h3>Agriculture Services</h3>
+        <p>Access farming support, seed programs, and agricultural extension services.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+        <h3>Health Services</h3>
+        <p>Find health facilities, immunization programs, and county health resources.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Education Services</h3>
+        <p>Access information on schools, scholarships, and educational programs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Stay Informed</span>
+      <h2 class="section-title">Latest <span>News &amp; Announcements</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&auto=format" alt="Road Project" loading="lazy">
+          <span class="news-tag">Infrastructure</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-date"><i class="far fa-calendar-alt"></i> June 10, 2025</div>
+          <h3>Bomi–Monrovia Highway Expansion Gets Government Approval</h3>
+          <p>The county administration announces approval of the major highway expansion project aimed at improving trade and transportation across the region.</p>
+          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&auto=format" alt="Schools" loading="lazy">
+          <span class="news-tag">Education</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-date"><i class="far fa-calendar-alt"></i> May 28, 2025</div>
+          <h3>Three New Schools Completed in Rural Bomi Districts</h3>
+          <p>Over 1,200 students will benefit from newly completed school buildings constructed under the county's 2024 education development program.</p>
+          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&auto=format" alt="Health" loading="lazy">
+          <span class="news-tag">Health</span>
+        </div>
+        <div class="news-card-body">
+          <div class="news-date"><i class="far fa-calendar-alt"></i> May 14, 2025</div>
+          <h3>County Launches Free Maternal Health Campaign in All Districts</h3>
+          <p>The Bomi County Health Department launches a county-wide free maternal health initiative targeting over 4,000 mothers and expectant women.</p>
+          <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#" class="btn-primary"><i class="fas fa-newspaper"></i> View All News</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">What We're Building</span>
+      <h2 class="section-title">Development <span>Projects</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon"><i class="fas fa-road"></i></div>
+          <div>
+            <h3>Bomi–Monrovia Highway Expansion</h3>
+            <span class="project-status status-ongoing">Ongoing</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p>Upgrading 62km of the main highway connecting Bomi County to the capital, improving trade and transportation.</p>
+          <div class="project-meta">
+            <div class="meta-item">
+              <div class="meta-label">Budget</div>
+              <div class="meta-value">$4.2M USD</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Completion</div>
+              <div class="meta-value">Dec 2025</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="meta-label">Progress — 65%</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:65%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon"><i class="fas fa-school"></i></div>
+          <div>
+            <h3>Rural Schools Construction Program</h3>
+            <span class="project-status status-completed">Completed</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p>Construction of 3 new primary schools in underserved communities across Bomi's rural districts.</p>
+          <div class="project-meta">
+            <div class="meta-item">
+              <div class="meta-label">Budget</div>
+              <div class="meta-value">$780K USD</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Completed</div>
+              <div class="meta-value">Apr 2025</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="meta-label">Progress — 100%</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon"><i class="fas fa-tint"></i></div>
+          <div>
+            <h3>Clean Water Access Initiative</h3>
+            <span class="project-status status-ongoing">Ongoing</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p>Installing 40 community water pumps and rehabilitating water supply infrastructure in Tubmanburg and surrounding areas.</p>
+          <div class="project-meta">
+            <div class="meta-item">
+              <div class="meta-label">Budget</div>
+              <div class="meta-value">$1.1M USD</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Completion</div>
+              <div class="meta-value">Sep 2025</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="meta-label">Progress — 42%</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:42%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon"><i class="fas fa-hospital"></i></div>
+          <div>
+            <h3>Tubmanburg Health Center Upgrade</h3>
+            <span class="project-status status-planning">Planning</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p>Expanding and equipping the main health center in Tubmanburg to serve as a regional referral hospital for northwestern Liberia.</p>
+          <div class="project-meta">
+            <div class="meta-item">
+              <div class="meta-label">Budget</div>
+              <div class="meta-value">$2.5M USD</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Start Date</div>
+              <div class="meta-value">Jan 2026</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="meta-label">Progress — 8%</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:8%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon"><i class="fas fa-seedling"></i></div>
+          <div>
+            <h3>Youth Agricultural Program</h3>
+            <span class="project-status status-ongoing">Ongoing</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p>Training 500 young farmers in modern agricultural techniques and providing seed and tool starter kits to boost food security.</p>
+          <div class="project-meta">
+            <div class="meta-item">
+              <div class="meta-label">Budget</div>
+              <div class="meta-value">$320K USD</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Completion</div>
+              <div class="meta-value">Oct 2025</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="meta-label">Progress — 55%</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:55%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon"><i class="fas fa-solar-panel"></i></div>
+          <div>
+            <h3>Solar Electrification for Villages</h3>
+            <span class="project-status status-planning">Planning</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p>Installing off-grid solar power systems in 15 villages without electricity access to improve quality of life and enable economic activity.</p>
+          <div class="project-meta">
+            <div class="meta-item">
+              <div class="meta-label">Budget</div>
+              <div class="meta-value">$600K USD</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Start Date</div>
+              <div class="meta-value">Mar 2026</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="meta-label">Progress — 5%</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:5%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" class="section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Our Officials</span>
+      <h2 class="section-title">County <span>Leadership</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="leadership-grid">
+      <div class="leader-card">
+        <div class="leader-photo"><img src="images/IMG_20260318_175240_820.jpg" alt="Hon. James K. Kollie" style="object-position: 30% top;"></div>
+        <h3>Hon. James K. Kollie</h3>
+        <div class="position">County Superintendent</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo"><img src="images/IMG_20260318_175240_820.jpg" alt="Atty. Mary B. Fahn" style="object-position: 75% top;"></div>
+        <h3>Atty. Mary B. Fahn</h3>
+        <div class="position">County Attorney</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo"><i class="fas fa-user"></i></div>
+        <h3>Mr. Samuel T. Duo</h3>
+        <div class="position">Administrative Officer</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo"><i class="fas fa-user"></i></div>
+        <h3>Ms. Grace A. Pewee</h3>
+        <div class="position">Finance Officer</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo"><i class="fas fa-user"></i></div>
+        <h3>Eng. Robert Y. Borh</h3>
+        <div class="position">Public Works Officer</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo"><i class="fas fa-user"></i></div>
+        <h3>Dr. Alice M. Togba</h3>
+        <div class="position">Health Officer</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo"><i class="fas fa-user"></i></div>
+        <h3>Mr. David J. Fahnbulleh</h3>
+        <div class="position">Education Officer</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo"><i class="fas fa-user"></i></div>
+        <h3>Ms. Patricia H. Wolo</h3>
+        <div class="position">Development Officer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Our Organization</span>
+      <h2 class="section-title">County <span>Departments</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-landmark"></i></div><div class="dept-info"><h3>Administration</h3><p>Coordinating county operations and governance.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-coins"></i></div><div class="dept-info"><h3>Finance</h3><p>Budget management, taxation, and financial reporting.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-drafting-compass"></i></div><div class="dept-info"><h3>Planning</h3><p>Development planning and strategic initiatives.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-heartbeat"></i></div><div class="dept-info"><h3>Health</h3><p>Public health services and community wellness.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-graduation-cap"></i></div><div class="dept-info"><h3>Education</h3><p>School oversight, scholarships, and literacy programs.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-tractor"></i></div><div class="dept-info"><h3>Agriculture</h3><p>Farming support, food security, and rural development.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-hard-hat"></i></div><div class="dept-info"><h3>Public Works</h3><p>Roads, bridges, and infrastructure maintenance.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-female"></i></div><div class="dept-info"><h3>Gender</h3><p>Women's rights, equity programs, and family services.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-running"></i></div><div class="dept-info"><h3>Youth &amp; Sports</h3><p>Youth empowerment and sports development programs.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-shopping-cart"></i></div><div class="dept-info"><h3>Procurement</h3><p>Public tendering, vendor registration, and contracts.</p></div></div>
+      <div class="dept-card"><div class="dept-dot"><i class="fas fa-search-dollar"></i></div><div class="dept-info"><h3>Internal Audit</h3><p>Financial oversight and accountability assurance.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Mark Your Calendar</span>
+      <h2 class="section-title">Upcoming <span>Events</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="event-date-block"><div class="event-day">05</div><div class="event-month">Aug 2025</div></div>
+        <div class="event-info">
+          <h3>Bomi County Town Hall Meeting</h3>
+          <div class="meta">
+            <span><i class="fas fa-map-marker-alt"></i> Tubmanburg Community Hall</span>
+            <span><i class="fas fa-clock"></i> 9:00 AM – 1:00 PM</span>
+            <span><i class="fas fa-users"></i> Open to All Citizens</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date-block"><div class="event-day">20</div><div class="event-month">Aug 2025</div></div>
+        <div class="event-info">
+          <h3>Agriculture &amp; Farmers Fair 2025</h3>
+          <div class="meta">
+            <span><i class="fas fa-map-marker-alt"></i> Bomi Fairgrounds, Tubmanburg</span>
+            <span><i class="fas fa-clock"></i> 8:00 AM – 5:00 PM</span>
+            <span><i class="fas fa-ticket-alt"></i> Free Admission</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date-block"><div class="event-day">15</div><div class="event-month">Sep 2025</div></div>
+        <div class="event-info">
+          <h3>Bomi County Day Celebration</h3>
+          <div class="meta">
+            <span><i class="fas fa-map-marker-alt"></i> Tubmanburg City Center</span>
+            <span><i class="fas fa-clock"></i> All Day</span>
+            <span><i class="fas fa-star"></i> Cultural Festival</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Photo Gallery</span>
+      <h2 class="section-title">County in <span>Pictures</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="height:340px;">
+        <img src="images/IMG_20260318_175240_820.jpg" alt="County Officials & Community Members" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" style="height:164px;">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&auto=format" alt="School" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" style="height:164px;">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500&auto=format" alt="Road" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" style="height:164px;">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&auto=format" alt="Health" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+      <div class="gallery-item" style="height:164px;">
+        <img src="https://images.unsplash.com/photo-1589758438368-0ad531db3366?w=500&auto=format" alt="Community" loading="lazy">
+        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOURISM -->
+<section id="tourism" class="section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Visit Bomi County</span>
+      <h2 class="section-title">Tourism &amp; <span>Attractions</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="tourism-grid">
+      <div class="tourism-card">
+        <div class="tourism-img">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&auto=format" alt="Blue Lake" loading="lazy">
+        </div>
+        <div class="tourism-body">
+          <h3>Blue Lake</h3>
+          <p>A stunning natural lake surrounded by lush forest, offering swimming, fishing, and ecotourism experiences unique to Bomi County.</p>
+        </div>
+      </div>
+      <div class="tourism-card">
+        <div class="tourism-img">
+          <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=600&auto=format" alt="Historical Sites" loading="lazy">
+        </div>
+        <div class="tourism-body">
+          <h3>Historical Sites</h3>
+          <p>Explore colonial-era landmarks, iron ore mining heritage, and historical monuments that tell the story of Bomi County's rich past.</p>
+        </div>
+      </div>
+      <div class="tourism-card">
+        <div class="tourism-img">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&auto=format" alt="Cultural Activities" loading="lazy">
+        </div>
+        <div class="tourism-body">
+          <h3>Cultural Festivals</h3>
+          <p>Experience vibrant traditional dances, music, crafts, and local cuisine at Bomi County's annual cultural celebrations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section id="downloads">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Public Resources</span>
+      <h2 class="section-title">Downloads &amp; <span>Documents</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="downloads-grid">
+      <div class="download-item">
+        <div class="download-icon icon-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info"><h4>Bomi County Budget Report 2024</h4><span>PDF · 4.2 MB</span></div>
+        <i class="fas fa-download download-arrow"></i>
+      </div>
+      <div class="download-item">
+        <div class="download-icon icon-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info"><h4>Annual Development Report 2024</h4><span>PDF · 6.8 MB</span></div>
+        <i class="fas fa-download download-arrow"></i>
+      </div>
+      <div class="download-item">
+        <div class="download-icon icon-doc"><i class="fas fa-file-word"></i></div>
+        <div class="download-info"><h4>Strategic Development Plan 2025–2030</h4><span>DOCX · 2.1 MB</span></div>
+        <i class="fas fa-download download-arrow"></i>
+      </div>
+      <div class="download-item">
+        <div class="download-icon icon-xls"><i class="fas fa-file-excel"></i></div>
+        <div class="download-info"><h4>Procurement Register Q1 2025</h4><span>XLSX · 780 KB</span></div>
+        <i class="fas fa-download download-arrow"></i>
+      </div>
+      <div class="download-item">
+        <div class="download-icon icon-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info"><h4>County Ordinances &amp; Policies</h4><span>PDF · 3.4 MB</span></div>
+        <i class="fas fa-download download-arrow"></i>
+      </div>
+      <div class="download-item">
+        <div class="download-icon icon-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info"><h4>Business Registration Form</h4><span>PDF · 220 KB</span></div>
+        <i class="fas fa-download download-arrow"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLAINT FORM -->
+<section id="complaint" class="complaint-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">We're Listening</span>
+      <h2 class="section-title" style="color:var(--white);">Citizen <span style="color:var(--gold);">Feedback System</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="complaint-grid">
+      <div class="complaint-info">
+        <h3>Your Voice Matters</h3>
+        <p>The Bomi County Administration is committed to listening to residents. Submit complaints, suggestions, or service requests and our team will respond within 5 working days.</p>
+        <div class="complaint-types">
+          <div class="complaint-type"><i class="fas fa-exclamation-circle"></i> File a Complaint about a Service</div>
+          <div class="complaint-type"><i class="fas fa-lightbulb"></i> Submit a Suggestion for Improvement</div>
+          <div class="complaint-type"><i class="fas fa-concierge-bell"></i> Request a Government Service</div>
+          <div class="complaint-type"><i class="fas fa-shield-alt"></i> All submissions are treated confidentially</div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+231 xxx xxx xxx">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select>
+              <option>-- Select Category --</option>
+              <option>Complaint</option>
+              <option>Suggestion</option>
+              <option>Service Request</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Subject</label>
+            <input type="text" placeholder="Brief subject of your submission">
+          </div>
+          <div class="form-group full">
+            <label>Description</label>
+            <textarea placeholder="Describe your complaint, suggestion, or request in detail…"></textarea>
+          </div>
+        </div>
+        <button class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Feedback</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Get in Touch</span>
+      <h2 class="section-title">Contact <span>Us</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-detail-text">
+            <h4>Office Address</h4>
+            <p>County Administration Building<br>Tubmanburg, Bomi County<br>Republic of Liberia</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-detail-text">
+            <h4>Phone Numbers</h4>
+            <p>+231 777 000 100<br>+231 555 000 200</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-detail-text">
+            <h4>Email Addresses</h4>
+            <p>info@bomicounty.gov.lr<br>superintendent@bomicounty.gov.lr</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-clock"></i></div>
+          <div class="contact-detail-text">
+            <h4>Office Hours</h4>
+            <p>Monday – Friday: 8:00 AM – 5:00 PM<br>Saturday &amp; Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-map">
+          <div style="text-align:center;">
+            <i class="fas fa-map-marked-alt" style="font-size:40px;color:var(--green-light);margin-bottom:12px;display:block;"></i>
+            <p>Tubmanburg, Bomi County, Liberia</p>
+            <p style="font-size:12px;margin-top:6px;">7.0667° N, 10.9333° W</p>
+          </div>
+        </div>
+        <div class="form-card" style="border:1px solid rgba(0,0,0,0.08);">
+          <div class="form-grid">
+            <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+            <div class="form-group full"><label>Message</label><textarea placeholder="How can we help you?" style="min-height:80px;"></textarea></div>
+          </div>
+          <button class="btn-submit" style="margin-top:0;"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-seal">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="20" fill="none" stroke="#C9A84C" stroke-width="2"/>
+              <path d="M24 8 L28 18 L38 18 L30 25 L33 36 L24 29 L15 36 L18 25 L10 18 L20 18 Z"/>
+            </svg>
+          </div>
+          <div class="footer-brand-text">
+            <h4>Bomi County Government</h4>
+            <p>Republic of Liberia</p>
+          </div>
+        </div>
+        <p>Serving the people of Bomi County with transparency, accountability, and dedication since 1984. Tubmanburg is our capital and pride.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Bomi County</a></li>
+          <li><a href="#services">Government Services</a></li>
+          <li><a href="#news">News &amp; Press</a></li>
+          <li><a href="#projects">Development Projects</a></li>
+          <li><a href="#leadership">County Leadership</a></li>
+          <li><a href="#tourism">Tourism</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Departments</h4>
+        <ul>
+          <li><a href="#">Administration</a></li>
+          <li><a href="#">Finance</a></li>
+          <li><a href="#">Health</a></li>
+          <li><a href="#">Education</a></li>
+          <li><a href="#">Agriculture</a></li>
+          <li><a href="#">Public Works</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Tubmanburg, Bomi County</a></li>
+          <li><a href="tel:+231777000100">+231 777 000 100</a></li>
+          <li><a href="mailto:info@bomicounty.gov.lr">info@bomicounty.gov.lr</a></li>
+          <li><a href="#downloads">Downloads</a></li>
+          <li><a href="#complaint">File Complaint</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2025 Bomi County Local Government. All rights reserved.</span>
+      <span>Developed by <a href="#">Techwave Firm INC</a> — Mitchell Johnson</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Smooth active link highlight
+  const sections = document.querySelectorAll('section[id], div[id="complaint"]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navAs.forEach(a => {
+          a.classList.remove('active');
+          if (a.getAttribute('href') === '#' + entry.target.id) {
+            a.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+
+  // Animate progress bars on scroll
+  const bars = document.querySelectorAll('.progress-bar-fill');
+  const barObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fill = entry.target;
+        const width = fill.style.width;
+        fill.style.width = '0%';
+        setTimeout(() => { fill.style.width = width; }, 100);
+        barObserver.unobserve(fill);
+      }
+    });
+  }, { threshold: 0.5 });
+  bars.forEach(b => {
+    const stored = b.style.width;
+    b.style.width = '0%';
+    b.dataset.target = stored;
+    barObserver.observe(b);
+  });
+  // Fix: restore after dataset
+  bars.forEach(b => {
+    b.style.width = b.dataset.target;
+  });
+
+  // Form submission feedback
+  document.querySelectorAll('.btn-submit').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const orig = this.innerHTML;
+      this.innerHTML = '<i class="fas fa-check"></i> Submitted Successfully';
+      this.style.background = '#27AE60';
+      setTimeout(() => {
+        this.innerHTML = orig;
+        this.style.background = '';
+      }, 3000);
+    });
+  });
+</script>
+</body>
+</html>
